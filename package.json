@@ -1,0 +1,13 @@
+{
+  "name": "pdfjs-text-fix",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A one-place patch for pdf.js: a glyph that carries a letter and a directional mark keeps its letter",
+  "scripts": {
+    "test": "node test/run.mjs"
+  },
+  "devDependencies": {
+    "pdfjs-dist": "4.10.38"
+  }
+}

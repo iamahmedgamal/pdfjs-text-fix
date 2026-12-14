@@ -1,0 +1,4 @@
+The patch in this repository modifies pdf.js, which is Copyright 2012 Mozilla Foundation and
+distributed under the Apache License 2.0 (see https://github.com/mozilla/pdf.js/blob/master/LICENSE).
+The patch itself is offered under the same license. This repository is not affiliated with or
+endorsed by Mozilla.

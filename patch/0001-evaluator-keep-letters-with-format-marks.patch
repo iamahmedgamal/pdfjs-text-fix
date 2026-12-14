@@ -1,0 +1,23 @@
+--- a/src/core/evaluator.js
++++ b/src/core/evaluator.js
+@@ -2892,8 +2892,18 @@
+         const glyph = glyphs[i];
+         const { category } = glyph;
+ 
+-        if (category.isInvisibleFormatMark) {
+-          continue;
++        if (
++          category.isInvisibleFormatMark &&
++          typeof glyph.unicode === "string" &&
++          glyph.unicode.length > 1
++        ) {
++          // A glyph can carry a letter and a format mark together (ToUnicode maps one code to
++          // "\u0648\u2066": a waw followed by a left-to-right isolate). Skipping the glyph drops the
++          // letter with the mark, so the marks are removed from the text and the letters are kept.
++          glyph.unicode = glyph.unicode.replace(/\p{Cf}/gu, "");
++          if (!glyph.unicode) {
++            continue;
++          }
+         }
+         let charSpacing =
+           textState.charSpacing + (i + 1 === ii ? extraSpacing : 0);
